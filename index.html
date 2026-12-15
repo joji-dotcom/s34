@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patitas Felices | Adopción de Mascotas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navegación -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">🐾</span>
+        <span>Patitas<strong>Felices</strong></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#catalogo">Mascotas</a>
+        <a href="#registro">Registrar Mascota</a>
+        <a href="#citas" class="nav-badge-link">
+          Mis Citas <span id="appointments-count" class="badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="pill">Refugio & Adopción Responsable</span>
+        <h1>Encuentra a tu próximo mejor amigo hoy mismo</h1>
+        <p>
+          Explora nuestro catálogo de mascotas rescatadas, registra nuevos peludos en busca de hogar y agenda una visita presencial o videollamada para conocerlos.
+        </p>
+        <div class="hero-actions">
+          <a href="#catalogo" class="btn btn-primary">Explorar Mascotas</a>
+          <a href="#registro" class="btn btn-outline">Registrar Mascota</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <strong id="stat-available">0</strong>
+            <span>Disponibles</span>
+          </div>
+          <div>
+            <strong id="stat-booked">0</strong>
+            <span>Con cita agendada</span>
+          </div>
+          <div>
+            <strong>100%</strong>
+            <span>Vacunados y desparasitados</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-svg-wrapper">
+            <svg viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de adopción de mascotas">
+              <circle cx="200" cy="160" r="135" fill="#FFE8D6"/>
+              <circle cx="290" cy="70" r="24" fill="#FFD166"/>
+              <circle cx="95" cy="240" r="18" fill="#06D6A0" opacity="0.4"/>
+              <!-- Perro estilizado -->
+              <path d="M125 140C110 110 85 115 90 145C95 170 115 175 125 170" fill="#D97706"/>
+              <path d="M235 140C250 110 275 115 270 145C265 170 245 175 235 170" fill="#D97706"/>
+              <rect x="120" y="120" width="120" height="125" rx="58" fill="#F59E0B"/>
+              <ellipse cx="180" cy="195" rx="44" ry="36" fill="#FEF3C7"/>
+              <circle cx="155" cy="165" r="8" fill="#1E293B"/>
+              <circle cx="205" cy="165" r="8" fill="#1E293B"/>
+              <circle cx="157" cy="163" r="2.5" fill="#FFFFFF"/>
+              <circle cx="207" cy="163" r="2.5" fill="#FFFFFF"/>
+              <ellipse cx="180" cy="185" rx="12" ry="8" fill="#1E293B"/>
+              <path d="M168 202C173 210 187 210 192 202" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+              <!-- Corazón -->
+              <path d="M275 115C275 106 287 101 294 109C301 101 313 106 313 115C313 128 294 139 294 139C294 139 275 128 275 115Z" fill="#EF4444"/>
+            </svg>
+          </div>
+          <div class="hero-card-footer">
+            <span>🏡 Adopción con seguimiento</span>
+            <span>📅 Citas inmediatas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo de Mascotas -->
+  <main>
+    <section id="catalogo" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Mascotas en Adopción</h2>
+            <p>Filtra por especie, tamaño o estado y agenda tu cita para conocerlos.</p>
+          </div>
+          <div class="filters" role="group" aria-label="Filtros de mascotas">
+            <input type="search" id="search-input" placeholder="Buscar por nombre o raza..." aria-label="Buscar mascota" />
+            <select id="filter-species" aria-label="Filtrar por especie">
+              <option value="todos">Todas las especies</option>
+              <option value="Perro">Perros</option>
+              <option value="Gato">Gatos</option>
+              <option value="Otro">Otros</option>
+            </select>
+            <select id="filter-size" aria-label="Filtrar por tamaño">
+              <option value="todos">Todos los tamaños</option>
+              <option value="Pequeño">Pequeño</option>
+              <option value="Mediano">Mediano</option>
+              <option value="Grande">Grande</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="pets-grid" class="pets-grid">
+          <!-- Renderizado dinámicamente por app.js -->
+        </div>
+        <div id="empty-catalog" class="empty-state hidden">
+          <p>No encontramos mascotas con esos filtros. ¡Prueba con otra búsqueda o registra una nueva mascota!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario de Registro de Mascotas -->
+    <section id="registro" class="section section-alt">
+      <div class="container">
+        <div class="register-layout">
+          <div class="register-info">
+            <span class="pill">Publicación Gratuita</span>
+            <h2>Registra una Mascota para Adopción</h2>
+            <p>
+              ¿Rescataste un animalito o buscas un hogar responsable para una mascota? Completa su ficha con sus datos básicos para que aparezca inmediatamente en el catálogo y pueda recibir solicitudes de visita.
+            </p>
+            <ul class="checklist">
+              <li>✅ Publicación instantánea en el catálogo</li>
+              <li>✅ Sistema de agendamiento integrado por mascota</li>
+              <li>✅ Almacenamiento local automático en el navegador</li>
+              <li>✅ Opción de exportar o restablecer datos</li>
+            </ul>
+            <div class="data-controls">
+              <button type="button" id="btn-export-json" class="btn btn-secondary btn-sm">Exportar Datos (JSON)</button>
+              <button type="button" id="btn-reset-demo" class="btn btn-ghost btn-sm">Restaurar Demo</button>
+            </div>
+          </div>
+
+          <form id="pet-form" class="card form-card">
+            <h3>Ficha de Nueva Mascota</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="pet-name">Nombre de la mascota *</label>
+                <input type="text" id="pet-name" required placeholder="Ej. Max, Luna, Toby" />
+              </div>
+
+              <div class="form-group">
+                <label for="pet-species">Especie *</label>
+                <select id="pet-species" required>
+                  <option value="Perro">Perro</option>
+                  <option value="Gato">Gato</option>
+                  <option value="Otro">Otro (Conejo, Ave, etc.)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="pet-breed">Raza o mestizaje *</label>
+                <input type="text" id="pet-breed" required placeholder="Ej. Mestizo, Labrador, Siamés" />
+              </div>
+
+              <div class="form-group">
+                <label for="pet-age">Edad aproximada *</label>
+                <input type="text" id="pet-age" required placeholder="Ej. 6 meses, 2 años" />
+              </div>
+
+              <div class="form-group">
+                <label for="pet-size">Tamaño *</label>
+                <select id="pet-size" required>
+                  <option value="Pequeño">Pequeño</option>
+                  <option value="Mediano" selected>Mediano</option>
+                  <option value="Grande">Grande</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="pet-gender">Sexo *</label>
+                <select id="pet-gender" required>
+                  <option value="Macho">Macho</option>
+                  <option value="Hembra">Hembra</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="pet-image">URL de fotografía (opcional)</label>
+                <input type="url" id="pet-image" placeholder="https://ejemplo.com/foto-mascota.jpg (si lo dejas vacío se usará un avatar ilustrado)" />
+              </div>
+
+              <div class="form-group full-width">
+                <label for="pet-description">Personalidad, salud y requisitos *</label>
+                <textarea id="pet-description" rows="3" required placeholder="Describe su carácter, si convive con niños u otros animales, vacunas al día..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Publicar Mascota en Adopción</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel de Citas Agendadas -->
+    <section id="citas" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Citas de Adopción Agendadas</h2>
+            <p>Administra las visitas presenciales y videollamadas programadas con los futuros adoptantes.</p>
+          </div>
+        </div>
+
+        <div id="appointments-list" class="appointments-grid">
+          <!-- Renderizado dinámicamente -->
+        </div>
+        <div id="empty-appointments" class="empty-state">
+          <p>Aún no hay citas agendadas. Selecciona <strong>"Agendar Cita"</strong> en cualquier mascota del catálogo para programar una visita.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal para Agendar Cita -->
+  <div id="booking-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <span class="pill pill-sm">Solicitud de Visita</span>
+          <h3 id="modal-title">Agendar Cita con <span id="modal-pet-name">Mascota</span></h3>
+        </div>
+        <button type="button" id="close-modal" class="icon-btn" aria-label="Cerrar ventana">&times;</button>
+      </div>
+
+      <form id="booking-form">
+        <input type="hidden" id="booking-pet-id" />
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="adopter-name">Tu nombre completo *</label>
+            <input type="text" id="adopter-name" required placeholder="Ej. Carlos Mendoza" />
+          </div>
+
+          <div class="form-group">
+            <label for="adopter-email">Correo electrónico *</label>
+            <input type="email" id="adopter-email" required placeholder="correo@ejemplo.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="adopter-phone">Teléfono / WhatsApp *</label>
+            <input type="tel" id="adopter-phone" required placeholder="+593 99 123 4567" />
+          </div>
+
+          <div class="form-group">
+            <label for="booking-date">Fecha deseada *</label>
+            <input type="date" id="booking-date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="booking-time">Horario *</label>
+            <select id="booking-time" required>
+              <option value="09:30">09:30 AM</option>
+              <option value="11:00">11:00 AM</option>
+              <option value="14:30">02:30 PM</option>
+              <option value="16:00">04:00 PM</option>
+              <option value="17:30">05:30 PM</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="booking-type">Modalidad de encuentro *</label>
+            <select id="booking-type" required>
+              <option value="Visita Presencial en Refugio">Visita Presencial en Refugio</option>
+              <option value="Videollamada de Conocimiento">Videollamada de Conocimiento</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="booking-notes">Comentarios o experiencia previa con mascotas</label>
+            <textarea id="booking-notes" rows="2" placeholder="Cuéntanos sobre tu hogar o si tienes otras mascotas..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-modal" class="btn btn-ghost">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Confirmar Cita</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast de Notificación -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>🐾 <strong>PatitasFelices</strong> — Plataforma estática de adopción y agendamiento lista para GitHub Pages.</p>
+      <p class="footer-sub">Los registros y citas se guardan localmente en tu navegador mediante <code>localStorage</code>.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
